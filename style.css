@@ -1,0 +1,267 @@
+:root {
+    --primary-color: #d97706; /* Warme gitaar/hout kleur */
+    --primary-hover: #b45309;
+    --bg-light: #f9fafb;
+    --bg-dark: #1f2937;
+    --text-main: #374151;
+    --text-light: #f3f4f6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    color: var(--text-main);
+    background-color: var(--bg-light);
+    scroll-behavior: smooth;
+}
+
+/* --- Navigatie & Logo --- */
+header {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Ruimte tussen de 2 SVG afbeeldingen */
+    text-decoration: none;
+}
+
+.brand-icon {
+    height: 40px; /* Hoogte van het gitaar-icoon */
+    width: auto;
+}
+
+.brand-text {
+    height: 30px; /* Hoogte van de merknaam/url tekst */
+    width: auto;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* --- Hero Sectie (Bovenste foto) --- */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(31, 41, 55, 0.8), rgba(31, 41, 55, 0.8)), url('https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&q=80') center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--text-light);
+    padding: 0 20px;
+    margin-top: 60px; /* offset voor de vaste header */
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 2rem auto;
+}
+
+.cta-button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: var(--primary-hover);
+}
+
+/* --- Standaard Secties --- */
+.content-section {
+    padding: 5rem 10%;
+    text-align: center;
+}
+
+.content-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+}
+
+.content-section p {
+    max-width: 800px;
+    margin: 0 auto 1.5rem auto;
+    font-size: 1.1rem;
+}
+
+.bg-dark {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+}
+
+/* --- Kaarten (Voor het 'Aanbod' stukje) --- */
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+}
+
+.card {
+    background-color: #374151;
+    padding: 2rem;
+    border-radius: 8px;
+    flex: 1 1 300px;
+    max-width: 350px;
+}
+
+.card h3 {
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+/* --- Prijslijst --- */
+.price-list {
+    list-style: none;
+    max-width: 400px;
+    margin: 2rem auto;
+    text-align: left;
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    color: var(--text-main); 
+}
+
+.price-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.price-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* --- Reviews / Getuigenissen --- */
+.reviews-grid {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.review-box {
+    background-color: #4b5563; /* Een zachtere grijstint voor de leesbaarheid */
+    padding: 2rem;
+    border-radius: 8px;
+    flex: 1 1 300px;
+    max-width: 350px;
+    position: relative;
+    font-style: italic;
+}
+
+.review-box p {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.review-box strong {
+    color: var(--primary-color);
+    font-style: normal;
+    display: block;
+    text-align: right;
+}
+
+/* --- Contact links --- */
+.contact-info a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: #111827;
+    color: var(--text-light);
+}
+
+/* --- Mobiele Responsiviteit (Smartphones) --- */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-dark);
+        padding: 1.5rem 2rem; /* Mooie linkermarge uit je eerdere screenshot */
+        gap: 0.5rem; 
+        box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 0.5rem 0;
+        display: block; 
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .brand-text {
+        height: 20px; /* Maakt de SVG met de tekst wat kleiner op mobiel, zodat het past naast de hamburger-knop */
+    }
+}
