@@ -49,7 +49,7 @@ const gitaar = `<svg class="gitaar" viewBox="0 0 900 1000" preserveAspectRatio="
 const fretX = n => 120 + 2700 * (1 - 2 ** (-n / 12));
 const rijY = i => 300 - i * 52; // snaar 0 = lage E, onderaan zoals in tablatuur
 const hals = `<div class="hals-veld">
-    <svg class="toets" viewBox="0 0 2600 340" preserveAspectRatio="xMinYMid slice" role="img" aria-labelledby="toets-titel"><title id="toets-titel">Gitaarhals met de vingerzetting van het gekozen akkoord</title>
+    <svg class="toets" viewBox="0 0 2600 340" preserveAspectRatio="xMinYMid slice" role="img" aria-label="Gitaarhals met de vingerzetting van het gekozen akkoord">
       <rect class="kop-hout" x="0" y="0" width="108" height="340"/>
       ${lijst(24, i => `<path class="fret" d="M${fretX(i + 1).toFixed(1)} 14V326"/>`)}
       ${[3, 5, 7, 9, 15, 17, 19, 21].map(n => `<circle class="inleg" cx="${((fretX(n) + fretX(n - 1)) / 2).toFixed(1)}" cy="170" r="11"/>`).join('')}
@@ -200,6 +200,7 @@ for (const p of paginas) {
   const uit = p.id === '404' ? '404.html' : join(p.pad, 'index.html');
   let html = pagina(p);
   if (voorbeeld) html = html.replace(/href="(\.\.?\/)([a-z-]+\/)?(#[\w-]+)?"/g, (_, a, b = '', c = '') => `href="${a}${b}index.html${c}"`);
+  if (voorbeeld && p.id === 'home') html = html.replace('</title>', '</title>\n<meta name="claude:search" content="Voorbeeldversie van een website voor privé gitaarlessen, met een gitaar waarop je kan tokkelen, akkoorden, prijzen, getuigenissen en contact. Honinggeel met een rode elektrische variant.">');
   mkdirSync(dirname(join(doel, uit)), { recursive: true });
   writeFileSync(join(doel, uit), html);
 }
