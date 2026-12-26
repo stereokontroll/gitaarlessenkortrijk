@@ -9,6 +9,11 @@
   menuknop.addEventListener('click', () => zetMenu(!top.classList.contains('open')));
   addEventListener('keydown', e => { if (e.key === 'Escape' && top.classList.contains('open')) { zetMenu(false); menuknop.focus(); } });
 
+  /* de menubalk blijft bovenaan staan en wordt lager zodra je scrolt */
+  const zetBalk = () => top.classList.toggle('compact', scrollY > 24);
+  addEventListener('scroll', zetBalk, { passive: true });
+  zetBalk();
+
   /* akkoorden: fret per snaar van lage E naar hoge e (-1 = niet spelen), en welke vinger */
   const AKKOORDEN = {
     Em: { fret: [0, 2, 2, 0, 0, 0], vinger: [0, 2, 3, 0, 0, 0], uitleg: 'Mi klein. Twee vingers en je speelt al een akkoord: de middelvinger en de ringvinger naast elkaar.' },

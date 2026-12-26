@@ -29,7 +29,7 @@ button{cursor:pointer}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
 .sprite{position:absolute}
-.spring{position:absolute;left:-999px;z-index:9;background:var(--wit);padding:.8rem 1.2rem}
+.spring{position:absolute;left:-999px;z-index:11;background:var(--wit);padding:.8rem 1.2rem}
 .spring:focus{left:1rem;top:1rem}
 
 .veld{background:var(--veld);color:var(--op-veld);transition:background-color .45s,color .45s}
@@ -48,7 +48,10 @@ button{cursor:pointer}
 .pijl:hover{text-decoration-thickness:3px}
 
 /* kop van de site */
-.top{background:var(--wit);display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;padding:1rem var(--zij);position:relative;z-index:3}
+.top{background:var(--wit);display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;padding:0 var(--zij);position:sticky;top:0;z-index:10;--hoog:5.2rem;--laag:4rem;height:var(--hoog);transition:height .2s,margin .2s,box-shadow .2s}
+/* bij het scrollen: lagere balk; de marge vangt het verschil op, zodat de pagina niet verspringt */
+.top.compact{height:var(--laag);margin-bottom:calc(var(--hoog) - var(--laag));box-shadow:0 1px 0 #17120e26,0 6px 20px #17120e14}
+.top .icoon,.top .naam{transition:width .2s,height .2s}
 .merk{display:flex;align-items:center;gap:.8rem;color:inherit;text-decoration:none}
 .merk svg{fill:currentColor;display:block}
 .merk .icoon{width:3.1rem;height:3.2rem;flex:none}
@@ -73,7 +76,7 @@ button{cursor:pointer}
 .pu-rand{fill:#17110d}.pu{fill:#2c2522}.pool,.zadel{fill:#e6e1dc}.metaal{fill:#a69e98}.knopje{fill:#e6e1dc}.streep{stroke:#17110d;stroke-width:7;stroke-linecap:round}
 .gitaar .hals{fill:#3a2018}.gitaar .fret{stroke:#d9cfc4;stroke-width:6;fill:none}
 .snaren path,.snaar{fill:none;stroke:#f6ecdc}
-@media(min-width:701px){.p-home .top .icoon{width:4.1rem;height:4.25rem}.p-home .top .naam{width:20rem}.p-home .held{min-height:min(46rem,calc(100svh - 6.25rem))}}
+@media(min-width:701px){.p-home .top{--hoog:6.25rem}.top.compact .icoon{width:2.6rem;height:2.7rem}.top.compact .naam{width:12.8rem}.p-home .top:not(.compact) .icoon{width:4.1rem;height:4.25rem}.p-home .top:not(.compact) .naam{width:20rem}.p-home .held{min-height:min(46rem,calc(100svh - 6.25rem))}}
 .speel{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.2rem}
 .wissel{display:flex;border:2px solid currentColor;border-radius:99px;padding:3px}
 .wissel button{border:0;background:none;border-radius:99px;padding:.6rem 1.15rem;font-weight:650}
@@ -218,13 +221,14 @@ form .klein{margin-top:.9rem}
 }
 @media(max-width:1060px){
   .menuknop{display:block}
-  .top nav{display:none;position:absolute;inset:100% 0 auto;background:inherit;padding:.5rem var(--rand) 1.75rem;z-index:4}
+  .top nav{display:none;position:absolute;inset:100% 0 auto;background:inherit;padding:.5rem var(--rand) 1.75rem;z-index:4;max-height:calc(100svh - var(--laag));overflow-y:auto}
   .top.open nav{display:block}
   .top ul{display:grid;gap:0}
   .top li a{font:700 1.9rem/1.2 var(--kop);padding:.55rem 0}
 }
-@media(max-width:1060px) and (scripting:none){.top{flex-wrap:wrap}.menuknop{display:none}.top nav{display:block;position:static;padding:0}.top ul{display:flex}.top li a{font-size:1.1rem}}
+@media(max-width:1060px) and (scripting:none){.top{flex-wrap:wrap;position:static;height:auto;padding-block:1rem}.menuknop{display:none}.top nav{display:block;position:static;padding:0}.top ul{display:flex}.top li a{font-size:1.1rem}}
 @media(max-width:700px){
+  .top{--hoog:5.1rem;--laag:3.75rem}.top.compact .icoon{width:2.1rem;height:2.2rem}
   .merk .icoon{width:2.5rem;height:2.6rem}.merk .naam{width:min(10.5rem,44vw)}
   .held{display:block;padding:0 0 2.75rem;min-height:0}
   .held-tekst{width:auto;padding-inline:var(--rand);gap:1.25rem}
@@ -233,6 +237,7 @@ form .klein{margin-top:.9rem}
   .toets{height:235px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.top{position:static}}
 .kort{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem 3rem}
 .kort dt{font-weight:400;color:var(--zacht)}
 .kort dd{font:700 1.5rem/1.2 var(--kop);margin-top:.2rem}
