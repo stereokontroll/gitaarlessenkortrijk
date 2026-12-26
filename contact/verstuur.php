@@ -6,6 +6,37 @@ const NAAR = 'deldycke.serge@gmail.com';
 // Moet een adres op het eigen domein zijn, anders belandt de mail in de spam.
 const VAN = 'website@gitaarlessenkortrijk.be';
 
+// Rem op spam: zoveel berichten per uur, per bezoeker en in totaal.
+const MAX_PER_BEZOEKER = 5;
+const MAX_TOTAAL = 30;
+
+// Telt de berichten van het laatste uur. Bewaart geen IP-adressen, enkel een code, en die hoogstens een uur
+// (tot het volgende bericht). Lukt het bijhouden niet, dan gaat het bericht gewoon door.
+function teVeel(): bool
+{
+    $bestand = @fopen(sys_get_temp_dir() . '/gitaarlessen-formulier-' . md5(__FILE__) . '.json', 'c+');
+    if (!$bestand || !flock($bestand, LOCK_EX)) {
+        return false;
+    }
+    $staat = json_decode((string) stream_get_contents($bestand), true);
+    $zout = is_string($staat['zout'] ?? null) ? $staat['zout'] : bin2hex(random_bytes(16));
+    $lijst = array_values(array_filter(
+        is_array($staat['lijst'] ?? null) ? $staat['lijst'] : [],
+        static fn ($r): bool => is_array($r) && ($r[0] ?? 0) > time() - 3600
+    ));
+    $wie = hash_hmac('sha256', $_SERVER['REMOTE_ADDR'] ?? '', $zout);
+    $vanDeze = count(array_filter($lijst, static fn (array $r): bool => ($r[1] ?? '') === $wie));
+    $vol = $vanDeze >= MAX_PER_BEZOEKER || count($lijst) >= MAX_TOTAAL;
+    if (!$vol) {
+        $lijst[] = [time(), $wie];
+    }
+    ftruncate($bestand, 0);
+    rewind($bestand);
+    fwrite($bestand, (string) json_encode(['zout' => $zout, 'lijst' => $lijst]));
+    fclose($bestand);
+    return $vol;
+}
+
 function antwoord(int $code, bool $ok, string $bericht): never
 {
     http_response_code($code);
@@ -38,6 +69,17 @@ if ($veld('website', 200) !== '') {
     antwoord(200, true, $bedankt);
 }
 
+// Een formulier dat vanaf een andere website verstuurd wordt, is nooit van een echte bezoeker.
+$herkomst = parse_url($_SERVER['HTTP_ORIGIN'] ?? '', PHP_URL_HOST);
+if (is_string($herkomst) && strcasecmp($herkomst, (string) parse_url('http://' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST)) !== 0) {
+    antwoord(403, false, 'Je bericht is niet verstuurd. Mail mij gerust op ' . NAAR . '.');
+}
+
+// De pagina vult zelf in hoeveel seconden ze al openstaat. Robots slaan dat over of zijn onmenselijk snel.
+if ((int) $veld('seconden', 10) < 3) {
+    antwoord(422, false, 'Dat ging wel heel snel. Wacht even en probeer opnieuw, of mail mij op ' . NAAR . '.');
+}
+
 $naam = $regel($veld('naam', 100));
 $email = $regel($veld('email', 150));
 $telefoon = $regel($veld('telefoon', 40));
@@ -45,6 +87,16 @@ $bericht = $veld('bericht', 4000);
 
 if ($naam === '' || $bericht === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     antwoord(422, false, 'Vul je naam, een geldig e-mailadres en een bericht in, dan kan ik je antwoorden.');
+}
+
+// Reclame herken je aan de links. Een of twee, bijvoorbeeld naar een liedje, mag wel.
+$links = static fn (string $s): int => (int) preg_match_all('~https?://|www\.|\[url|<a\s~i', $s);
+if ($links($naam) > 0 || $links($bericht) > 2) {
+    antwoord(422, false, 'Er staan te veel links in je bericht. Haal ze weg en probeer opnieuw, of mail mij op ' . NAAR . '.');
+}
+
+if (teVeel()) {
+    antwoord(429, false, 'Er zijn net veel berichten verstuurd. Probeer het straks opnieuw of mail mij op ' . NAAR . '.');
 }
 
 $tekst = "Naam: $naam\r\nE-mail: $email\r\nTelefoon: " . ($telefoon ?: '-') . "\r\n\r\n"
