@@ -79,7 +79,7 @@ const film = (r, id, naam, maat, titel) => `<div class="film" data-film="${id}" 
 const prijzen = `<div class="prijzen">
       <div><h3>Reeks van 5 lessen</h3><p class="bedrag">€ ${site.prijs5}<span>per les</span></p><p>Samen ${site.prijs5 * 5} euro</p></div>
       <div><h3>10-beurtenkaart</h3><p class="bedrag">€ ${site.prijs10}<span>per les</span></p><p>Samen ${site.prijs10 * 10} euro</p></div>
-      <div class="gratis"><h3>Kennismaking</h3><p>Eerst eens komen kijken? Je bent steeds welkom voor een vrijblijvend gesprek.</p></div>
+      <div class="gratis"><h3>Interesse?</h3><p>Stuur mij een mailtje met wat je graag wil leren spelen, dan antwoord ik je persoonlijk.</p></div>
     </div>
     <p>Elke les duurt ${site.duur} minuten.</p>`;
 const naamNet = n => n.replace(/(^|\s)(\p{L})(\p{L}*)/gu, (_, s, a, b) => s + a.toUpperCase() + (b === b.toUpperCase() ? b.toLowerCase() : b));
@@ -102,9 +102,9 @@ const bericht = (b, i) => `<li${i < 9 ? '' : ' hidden'}><q>${esc(b.tekst).replac
 const oproep = r => `<section class="oproep">
   <div class="tekst">
     <h2>Goesting gekregen?</h2>
-    <p class="lead">Bel of mail mij, dan spreken we af voor een vrijblijvende kennismaking.</p>
+    <p class="lead">Stuur mij een mailtje en vertel kort wat je graag wil leren spelen. Bellen mag ook.</p>
     <p class="tel"><a href="tel:${site.telefoonLink}">${site.telefoon}</a></p>
-    <p class="acties"><a class="knop" href="${r}contact/">Stuur een bericht</a></p>
+    <p class="acties"><a class="knop" href="${r}contact/">Stuur een mail</a></p>
   </div>
   ${foto(r, 'akoestische-gitaar', '800,1600', '1600x1066', 'Akoestische gitaar van dichtbij, met een Marshall-versterker op de achtergrond', '(min-width:900px) 50vw, 100vw')}
 </section>`;
@@ -222,9 +222,8 @@ if (!voorbeeld) {
 - Voor wie: iedereen vanaf 12 jaar, beginners en gevorderden
 - Vorm: privéles, één op één, ${site.duur} minuten, akoestische of elektrische gitaar, zonder notenleer
 - Prijs: reeks van 5 lessen aan ${site.prijs5} euro per les, 10-beurtenkaart aan ${site.prijs10} euro per les
-- Kennismaking: vrijblijvend gesprek
 - Lesmomenten: op afspraak
-- Contact: ${site.telefoon}, ${site.email}
+- Contact: bij voorkeur per mail naar ${site.email}, of ${site.telefoon}
 
 ## Pagina's
 
