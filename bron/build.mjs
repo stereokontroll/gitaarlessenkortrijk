@@ -52,8 +52,8 @@ const review = v => `<li class="review"><h3>${esc(naamNet(v.naam))}</h3>${sterre
 const zoek = n => { const v = stem.reviews.find(x => x.naam === n); if (!v) throw new Error(`Getuigenis niet gevonden: ${n}`); return v; };
 const bericht = (b, i) => `<li${i < 9 ? '' : ' hidden'}><q>${esc(b.tekst).replace(/ (?=\p{Extended_Pictographic})/gu, '&nbsp;')}</q> <span>${esc(b.wie)}</span></li>`;
 const oproep = r => `<section class="grijsband oproep">
-  <h2>Goesting gekregen?</h2>
-  <p>Stuur mij een mailtje en vertel kort wat je graag wil leren spelen.</p>
+  <h2>Neem contact op</h2>
+  <p>Voor meer info over de gitaarlessen kan je mij een mail sturen.</p>
   <p><a class="knop" href="${r}contact/">Stuur een mail</a></p>
 </section>`;
 
