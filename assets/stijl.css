@@ -76,7 +76,7 @@ button{cursor:pointer}
 .pu-rand{fill:#17110d}.pu{fill:#2c2522}.pool,.zadel{fill:#e6e1dc}.metaal{fill:#a69e98}.knopje{fill:#e6e1dc}.streep{stroke:#17110d;stroke-width:7;stroke-linecap:round}
 .gitaar .hals{fill:#3a2018}.gitaar .fret{stroke:#d9cfc4;stroke-width:6;fill:none}
 .snaren path,.snaar{fill:none;stroke:#f6ecdc}
-@media(min-width:701px){.p-home .top{--hoog:6.25rem}.top.compact .icoon{width:2.6rem;height:2.7rem}.top.compact .naam{width:12.8rem}.p-home .top:not(.compact) .icoon{width:4.1rem;height:4.25rem}.p-home .top:not(.compact) .naam{width:20rem}.p-home .held{min-height:min(46rem,calc(100svh - 6.25rem))}}
+@media(min-width:701px){.top{--hoog:6.25rem}.top.compact .icoon{width:2.6rem;height:2.7rem}.top.compact .naam{width:12.8rem}.top:not(.compact) .icoon{width:4.1rem;height:4.25rem}.top:not(.compact) .naam{width:20rem}.p-home .held{min-height:min(46rem,calc(100svh - 6.25rem))}}
 .speel{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.2rem}
 .wissel{display:flex;border:2px solid currentColor;border-radius:99px;padding:3px}
 .wissel button{border:0;background:none;border-radius:99px;padding:.6rem 1.15rem;font-weight:650}
