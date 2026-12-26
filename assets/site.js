@@ -204,7 +204,9 @@
     const zeg = (t, fout) => { melding.textContent = t; melding.classList.toggle('fout', fout); };
     knop.disabled = true; zeg('Even geduld, je bericht vertrekt…', false);
     try {
-      const antw = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      const gegevens = new FormData(form);
+      gegevens.set('seconden', Math.floor(performance.now() / 1000)); // tegen spamrobots, zie verstuur.php
+      const antw = await fetch(form.action, { method: 'POST', body: gegevens, headers: { Accept: 'application/json' } });
       const uit = await antw.json();
       zeg(uit.bericht, !uit.ok);
       if (uit.ok) form.reset();
