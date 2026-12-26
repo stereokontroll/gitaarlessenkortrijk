@@ -45,8 +45,8 @@ function antwoord(int $code, bool $ok, string $bericht): never
         echo json_encode(['ok' => $ok, 'bericht' => $bericht], JSON_UNESCAPED_UNICODE);
     } else {
         header('Content-Type: text/html; charset=utf-8');
-        echo '<!DOCTYPE html><html lang="nl-BE"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Contact</title><link rel="stylesheet" href="../assets/stijl.css"><section class="kop veld hoog"><p class="lead">'
-            . htmlspecialchars($bericht) . '</p><p class="acties"><a class="knop" href="./">Terug</a></p></section></html>';
+        echo '<!DOCTYPE html><html lang="nl-BE"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Contact</title><link rel="stylesheet" href="../assets/stijl.css"><section class="binnen midden"><p>'
+            . htmlspecialchars($bericht) . '</p><p><a class="knop" href="./">Terug</a></p></section></html>';
     }
     exit;
 }
