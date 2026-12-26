@@ -186,6 +186,11 @@ details p{margin-top:.7rem}
 .voet .merk{align-self:start}
 .legende{flex-basis:100%;font-size:.95rem;color:#cfc7c1}
 .contact-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:3.5rem clamp(2rem,6vw,6rem)}
+.kaart{position:relative;display:grid;place-content:center;justify-items:center;gap:1rem;min-height:clamp(24rem,60svh,34rem);padding:2.5rem var(--zij);text-align:center;background:var(--veld);color:var(--op-veld)}
+.kaart svg{width:3.6rem;height:3.6rem;fill:currentColor}
+.kaart .klein{color:inherit}
+.kaart h2{font-size:clamp(1.8rem,3vw,2.4rem)}
+.kaart iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .gegevens{display:grid;gap:.8rem;align-content:start;overflow-wrap:anywhere}
 .gegevens h2,form h2{font-size:clamp(1.8rem,3vw,2.4rem)}
 .gegevens h2:not(:first-child){margin-top:2.2rem}

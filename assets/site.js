@@ -152,6 +152,16 @@
     });
   });
 
+  /* Google Maps ook pas laden na een klik */
+  $$('[data-kaart] button').forEach(knop => {
+    knop.hidden = false;
+    knop.addEventListener('click', () => {
+      const vak = knop.closest('[data-kaart]'), f = document.createElement('iframe');
+      f.src = vak.dataset.kaart; f.title = 'Kaart van Google Maps met Gitaarlessen Serge'; f.allowFullscreen = true;
+      vak.replaceChildren(f); f.focus();
+    });
+  });
+
   /* telkens negen berichtjes meer tonen */
   const meer = document.querySelector('[data-meer]');
   if (meer) {

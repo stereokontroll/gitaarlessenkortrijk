@@ -28,7 +28,7 @@ RewriteRule ^README\.md$ - [R=404,L]
 <IfModule mod_headers.c>
 Header set X-Content-Type-Options "nosniff"
 Header set Referrer-Policy "strict-origin-when-cross-origin"
-Header set Content-Security-Policy "default-src 'self'; img-src 'self' data: https://*.googleusercontent.com; frame-src https://www.youtube-nocookie.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+Header set Content-Security-Policy "default-src 'self'; img-src 'self' data: https://*.googleusercontent.com; frame-src https://www.youtube-nocookie.com https://www.google.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 </IfModule>
 
 <IfModule mod_expires.c>
