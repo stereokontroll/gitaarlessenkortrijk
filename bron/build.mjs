@@ -46,17 +46,16 @@ const gitaar = `<svg class="gitaar" viewBox="0 0 900 1000" preserveAspectRatio="
   <g class="snaren">${lijst(6, i => `<path data-snaar="${i}" d="M${snaarX(i)} -10V850" stroke-width="${(6.2 - i * 0.8).toFixed(1)}"/>`)}</g>
 </svg>`;
 
-const fretX = n => 120 + 2700 * (1 - 2 ** (-n / 12));
+const fretX = n => 70 + 3000 * (1 - 2 ** (-n / 12));
 const rijY = i => 300 - i * 52; // snaar 0 = lage E, onderaan zoals in tablatuur
 const hals = `<div class="hals-veld">
     <svg class="toets" viewBox="0 0 2600 340" preserveAspectRatio="xMinYMid slice" role="img" aria-label="Gitaarhals met de vingerzetting van het gekozen akkoord">
-      <rect class="kop-hout" x="0" y="0" width="108" height="340"/>
+      <rect class="kop-hout" x="0" y="0" width="58" height="340"/>
       ${lijst(24, i => `<path class="fret" d="M${fretX(i + 1).toFixed(1)} 14V326"/>`)}
       ${[3, 5, 7, 9, 15, 17, 19, 21].map(n => `<circle class="inleg" cx="${((fretX(n) + fretX(n - 1)) / 2).toFixed(1)}" cy="170" r="11"/>`).join('')}
       ${[118, 222].map(y => `<circle class="inleg" cx="${((fretX(12) + fretX(11)) / 2).toFixed(1)}" cy="${y}" r="11"/>`).join('')}
-      <rect class="topkam" x="108" y="10" width="12" height="320" rx="3"/>
+      <rect class="topkam" x="58" y="10" width="12" height="320" rx="3"/>
       ${lijst(6, i => `<path class="snaar" data-hals="${i}" d="M0 ${rijY(i)}H2600" stroke-width="${(5.4 - i * 0.7).toFixed(1)}"/>`)}
-      ${['E', 'A', 'D', 'G', 'B', 'e'].map((n, i) => `<text class="snaarnaam" x="30" y="${rijY(i) + 9}">${n}</text>`).join('')}
       <g data-vingers></g>
       ${lijst(6, i => `<path class="raak" data-raak="${i}" d="M0 ${rijY(i)}H2600"/>`)}
     </svg>
@@ -65,7 +64,7 @@ const hals = `<div class="hals-veld">
     <div class="akkoorden" role="group" aria-label="Kies een akkoord">${['Em', 'G', 'C', 'D', 'Am'].map(a => `<button type="button" data-akkoord="${a}" aria-pressed="${a === 'Em'}">${a}</button>`).join('')}</div>
     <button type="button" class="aanslaan" data-aanslaan>Sla aan</button>
     <p class="uitleg" data-uitleg aria-live="polite"></p>
-    <p class="legende">Je ziet de hals zoals in een tablatuur: de dikste snaar (E) ligt onderaan, de dunste (e) bovenaan.<br>1 = wijsvinger, 2 = middelvinger, 3 = ringvinger, o = open snaar, × = niet aanslaan</p>
+    <p class="legende">Je ziet de hals zoals in een tablatuur: de dikste snaar ligt onderaan, de dunste bovenaan.<br>1 = wijsvinger, 2 = middelvinger, 3 = ringvinger, o = open snaar, × = niet aanslaan</p>
   </div>`;
 
 /* ---------- bouwstenen ---------- */

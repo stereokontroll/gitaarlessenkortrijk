@@ -97,7 +97,6 @@ button{cursor:pointer}
 .toets .raak{stroke:transparent;stroke-width:48;pointer-events:stroke;cursor:pointer}
 .vinger circle{fill:var(--veld);transition:fill .45s}
 .vinger text{font:700 30px var(--kop);text-anchor:middle;fill:var(--op-veld)}
-.snaarnaam{font:700 26px var(--kop);text-anchor:middle;fill:#c9b8ab;paint-order:stroke;stroke:#24130d;stroke-width:12px}
 .los{font:700 26px var(--kop);text-anchor:middle;fill:#fff;paint-order:stroke;stroke:#24130d;stroke-width:8px}
 .hals-bediening{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:1.75rem}
 .akkoorden{display:flex;flex-wrap:wrap;gap:.5rem}
