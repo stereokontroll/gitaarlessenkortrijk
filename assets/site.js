@@ -64,7 +64,7 @@
   /* snaren laten trillen */
   const snaren = [];
   $$('[data-snaar]').forEach(el => { const i = +el.dataset.snaar, x = 450 + (i - 2.5) * 38; snaren.push({ i, el, amp: 0, teken: u => `M${x} -10Q${x + u} 420 ${x} 850`, rust: `M${x} -10V850` }); });
-  $$('[data-hals]').forEach(el => { const i = +el.dataset.hals, y = 300 - i * 52; snaren.push({ i, el, amp: 0, teken: u => `M70 ${y}Q1000 ${y + u} 2600 ${y}`, rust: `M0 ${y}H2600` }); });
+  $$('[data-hals]').forEach(el => { const i = +el.dataset.hals, y = 300 - i * 52; snaren.push({ i, el, amp: 0, teken: u => `M120 ${y}Q1000 ${y + u} 2600 ${y}`, rust: `M0 ${y}H2600` }); });
   let bezig = 0;
   const beweeg = t => {
     let actief = false;
@@ -105,12 +105,12 @@
 
   /* knoppen */
   const vingers = document.querySelector('[data-vingers]');
-  const fretX = n => 70 + 3000 * (1 - 2 ** (-n / 12));
+  const fretX = n => 120 + 2700 * (1 - 2 ** (-n / 12));
   const toonAkkoord = () => {
     const a = AKKOORDEN[akkoord];
     vingers.innerHTML = a.fret.map((f, i) => {
       const y = 300 - i * 52;
-      if (f <= 0) return `<text class="los" x="29" y="${y + 9}">${f ? '×' : 'o'}</text>`;
+      if (f <= 0) return `<text class="los" x="82" y="${y + 9}">${f ? '×' : 'o'}</text>`;
       const x = fretX(f) * 0.6 + fretX(f - 1) * 0.4;
       return `<g class="vinger"><circle cx="${x}" cy="${y}" r="24"/><text x="${x}" y="${y + 10}">${a.vinger[i]}</text></g>`;
     }).join('');
