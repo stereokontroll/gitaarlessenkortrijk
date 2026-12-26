@@ -1,6 +1,6 @@
 // Bouwt de website: node bron/build.mjs
 // Leest bron/ en schrijft gewone HTML-bestanden in de hoofdmap. Geen extra pakketten nodig.
-import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -27,7 +27,7 @@ const paginas = ['home', 'wie-is-serge', 'lessen', 'getuigenissen', 'contact', '
 /* ---------- bouwstenen ---------- */
 const foto = (r, naam, breedtes, maat, alt, sizes, direct) => {
   const b = breedtes.split(','), [w, h] = maat.split('x');
-  return `<img src="${r}assets/img/${naam}-${b.at(-1)}.webp"${b.length > 1 ? ` srcset="${b.map(x => `${r}assets/img/${naam}-${x}.webp ${x}w`).join(', ')}" sizes="${sizes}"` : ''} width="${w}" height="${h}" alt="${esc(alt)}"${direct ? '' : ' loading="lazy"'}>`;
+  return `<img src="${r}assets/img/${naam}-${b.at(-1)}.webp"${b.length > 1 ? ` srcset="${b.map(x => `${r}assets/img/${naam}-${x}.webp ${x}w`).join(', ')}" sizes="${sizes}"` : ''} width="${w}" height="${h}" alt="${esc(alt)}"${direct ? '' : ' loading="lazy"'}${direct === 'eerst' ? ' fetchpriority="high"' : ''}>`;
 };
 const film = (r, id, naam, maat, titel) => `<div class="film" data-film="${id}" data-titel="${esc(titel)}">${foto(r, naam, maat.split('x')[0], maat, '')}<button type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>${esc(titel)}</span></button><noscript><a href="https://youtu.be/${id}" rel="noopener">${esc(titel)} (op YouTube)</a></noscript></div>`;
 // Font Awesome Free (iconen: CC BY 4.0, https://fontawesome.com/license/free)
@@ -41,7 +41,7 @@ const wegwijzer = (r, a) => a.split(';').map(x => x.split('|')).map(([i, titel, 
 const slider = (r, a) => {
   const dia = a.split(';').map(x => x.split('|'));
   return `<section class="slider" aria-label="Foto's" data-slider>
-  <ul>${dia.map(([naam, alt], i) => `<li>${foto(r, naam, '800,1600,2400', '2400x1200', alt, '100vw', i === 0)}</li>`).join('')}</ul>
+  <ul tabindex="0" aria-label="Foto's, schuif opzij voor meer">${dia.map(([naam, alt], i) => `<li>${foto(r, naam, '800,1600,2400', '2400x1200', alt, '100vw', i === 0 && 'eerst')}</li>`).join('')}</ul>
   <button type="button" class="pijl links" hidden aria-label="Vorige foto">${icoon('chevron-left')}</button><button type="button" class="pijl rechts" hidden aria-label="Volgende foto">${icoon('chevron-right')}</button>
   <div class="bollen" hidden>${dia.map((_, i) => `<button type="button" aria-label="Foto ${i + 1} van ${dia.length}"></button>`).join('')}</div>
 </section>`;
@@ -79,7 +79,7 @@ const gegevens = p => {
     logo: `${site.url}/assets/logo/apple-touch-icon.png`, image: `${site.url}/assets/img/delen.jpg`,
     telephone: site.telefoonLink, email: site.email, hasMap: site.googleReviews,
     priceRange: `€${site.prijs10}-€${site.prijs5} per les`, founder: { '@type': 'Person', name: 'Serge', jobTitle: 'Gitaarleraar' },
-    address: { '@type': 'PostalAddress', streetAddress: site.straat, addressLocality: site.gemeente, addressCountry: 'BE' },
+    address: { '@type': 'PostalAddress', streetAddress: site.straat, postalCode: site.postcode, addressLocality: site.gemeente, addressCountry: 'BE' },
     areaServed: { '@type': 'City', name: site.gemeente }, knowsLanguage: 'nl',
     makesOffer: [[`Reeks van 5 gitaarlessen`, site.prijs5 * 5, 5], [`10-beurtenkaart gitaarles`, site.prijs10 * 10, 10]].map(([naam, prijs, n]) => ({
       '@type': 'Offer', name: naam, price: prijs, priceCurrency: 'EUR',
@@ -118,6 +118,7 @@ ${p.id === '404' ? '<meta name="robots" content="noindex">' : `<meta name="robot
 <link rel="icon" href="${r}assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${r}assets/logo/apple-touch-icon.png">
 <link rel="preload" href="${r}assets/fonts/dosis.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${r}assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${r}assets/stijl.css${versie('stijl.css')}">
 <script src="${r}assets/site.js${versie('site.js')}" defer></script>
 ${p.id !== '404' ? `<script type="application/ld+json">${gegevens(p)}</script>\n` : ''}</head>
@@ -144,7 +145,10 @@ ${vul(p, r)}
 };
 
 /* ---------- wegschrijven ---------- */
-if (voorbeeld) { rmSync(doel, { recursive: true, force: true }); cpSync(join(hoofdmap, 'assets'), join(doel, 'assets'), { recursive: true }); }
+if (voorbeeld) {
+  if (!doel || existsSync(doel)) throw new Error('Geef na --voorbeeld een nieuwe map op die nog niet bestaat');
+  cpSync(join(hoofdmap, 'assets'), join(doel, 'assets'), { recursive: true });
+}
 for (const p of paginas) {
   const uit = p.id === '404' ? '404.html' : join(p.pad, 'index.html');
   let html = pagina(p);

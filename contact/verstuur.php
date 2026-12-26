@@ -90,7 +90,7 @@ if ($naam === '' || $bericht === '' || !filter_var($email, FILTER_VALIDATE_EMAIL
 }
 
 // Reclame herken je aan de links. Een of twee, bijvoorbeeld naar een liedje, mag wel.
-$links = static fn (string $s): int => (int) preg_match_all('~https?://|www\.|\[url|<a\s~i', $s);
+$links = static fn (string $s): int => (int) preg_match_all('~https?://(?:www\.)?|www\.|\[url|<a\s~i', $s);
 if ($links($naam) > 0 || $links($bericht) > 2) {
     antwoord(422, false, 'Er staan te veel links in je bericht. Haal ze weg en probeer opnieuw, of mail mij op ' . NAAR . '.');
 }

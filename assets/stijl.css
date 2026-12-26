@@ -5,7 +5,7 @@
 :root{
   color-scheme:light;
   --papier:#fcfcfc;--grijs:#f5f5f5;--vak:#efefef;--lijn:#dedede;--rand:#8b8c90;
-  --donker:#343538;--tekst:#48484c;--kop:#29292c;--accent:#d98a2b;--schaduw:0 1px 2px #0000000d,0 8px 24px #0000000f;--link:#1b6f9f;--ster:#e97a10;
+  --donker:#343538;--tekst:#48484c;--kop:#29292c;--accent:#d98a2b;--schaduw:0 1px 2px #0000000d,0 8px 24px #0000000f;--link:#1b6f9f;--ster:#cf6409;
   --titel:Dosis,Figtree,system-ui,sans-serif;
   --zij:max(1.25rem,calc(50% - 34.5rem));
 }

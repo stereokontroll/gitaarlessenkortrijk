@@ -31,12 +31,14 @@
   $$('[data-slider]').forEach(el => {
     const lijst = el.querySelector('ul'), bollen = $$('.bollen button', el), n = bollen.length;
     const nu = () => Math.round(lijst.scrollLeft / lijst.clientWidth);
-    const naar = i => schuif(lijst, ((i + n) % n) * lijst.clientWidth);
+    let doel = 0; // onthoudt waar we heen gaan, zodat snel na elkaar klikken ook telt
+    const naar = i => { doel = (i + n) % n; schuif(lijst, doel * lijst.clientWidth); };
     const toon = () => bollen.forEach((k, i) => k.setAttribute('aria-current', i === nu()));
-    el.querySelector('.links').addEventListener('click', () => naar(nu() - 1));
-    el.querySelector('.rechts').addEventListener('click', () => naar(nu() + 1));
+    el.querySelector('.links').addEventListener('click', () => naar(doel - 1));
+    el.querySelector('.rechts').addEventListener('click', () => naar(doel + 1));
     bollen.forEach((k, i) => k.addEventListener('click', () => naar(i)));
-    lijst.addEventListener('scroll', toon, { passive: true });
+    let rust;
+    lijst.addEventListener('scroll', () => { toon(); clearTimeout(rust); rust = setTimeout(() => { doel = nu(); }, 150); }, { passive: true });
     $$('.pijl, .bollen', el).forEach(x => { x.hidden = false; });
     toon();
   });
