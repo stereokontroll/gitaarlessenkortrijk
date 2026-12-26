@@ -117,7 +117,7 @@ ${p.id === '404' ? '<meta name="robots" content="noindex">' : `<meta name="robot
 <meta name="theme-color" content="#343538">
 <link rel="icon" href="${r}assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${r}assets/logo/apple-touch-icon.png">
-<link rel="preload" href="${r}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${r}assets/fonts/dosis.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${r}assets/stijl.css${versie('stijl.css')}">
 <script src="${r}assets/site.js${versie('site.js')}" defer></script>
 ${p.id !== '404' ? `<script type="application/ld+json">${gegevens(p)}</script>\n` : ''}</head>
