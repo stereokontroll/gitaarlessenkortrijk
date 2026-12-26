@@ -200,6 +200,10 @@ for (const p of paginas) {
   let html = pagina(p);
   if (voorbeeld) html = html.replace(/href="(\.\.?\/)([a-z-]+\/)?(#[\w-]+)?"/g, (_, a, b = '', c = '') => `href="${a}${b}index.html${c}"`);
   if (voorbeeld && p.id === 'home') html = html.replace('</title>', '</title>\n<meta name="claude:search" content="Voorbeeldversie van een website voor privé gitaarlessen, met een gitaar waarop je kan tokkelen, akkoorden, prijzen, getuigenissen en contact. Honinggeel met een rode elektrische variant.">');
+  // de voorbeeldomgeving laat geen kaders van andere sites toe
+  if (voorbeeld && p.id === 'contact') html = html
+    .replace('<button class="knop" type="button" hidden>Toon de kaart</button>', `<a class="knop" href="${esc(site.kaart)}" rel="noopener">Open in Google Maps</a>`)
+    .replace('De kaart komt van Google Maps en laadt pas als je op de knop klikt.', 'In dit voorbeeld kan de kaart niet laden. Op de echte website staat hier de knop "Toon de kaart" en verschijnt de kaart in dit vlak.');
   mkdirSync(dirname(join(doel, uit)), { recursive: true });
   writeFileSync(join(doel, uit), html);
 }
