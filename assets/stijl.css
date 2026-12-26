@@ -194,7 +194,7 @@ details p{margin-top:.7rem}
 .gegevens{display:grid;gap:.8rem;align-content:start;overflow-wrap:anywhere}
 .gegevens h2,form h2{font-size:clamp(1.8rem,3vw,2.4rem)}
 .gegevens h2:not(:first-child){margin-top:2.2rem}
-.gegevens .tel a{font-size:clamp(2.6rem,5vw,4rem)}
+.gegevens .groot{display:grid;justify-items:start;gap:.5rem;font:700 clamp(1.35rem,2.1vw,1.75rem)/1.25 var(--kop)}
 form{display:grid;align-content:start}
 form h2{margin-bottom:.6rem}
 label{font-weight:650;margin:1.1rem 0 .4rem}
