@@ -29,14 +29,32 @@
   /* foto's en beoordelingen: vegen werkt altijd, de pijlen en bolletjes komen erbij */
   const schuif = (lijst, links) => lijst.scrollTo({ left: links, behavior: rustig.matches ? 'auto' : 'smooth' });
   $$('[data-slider]').forEach(el => {
-    const lijst = el.querySelector('ul'), bollen = $$('.bollen button', el), n = bollen.length;
+    const lijst = el.querySelector('ul'), bollen = $$('.bollen button:not(.pauze)', el), n = bollen.length;
     const nu = () => Math.round(lijst.scrollLeft / lijst.clientWidth);
     let doel = 0; // onthoudt waar we heen gaan, zodat snel na elkaar klikken ook telt
     const naar = i => { doel = (i + n) % n; schuif(lijst, doel * lijst.clientWidth); };
     const toon = () => bollen.forEach((k, i) => k.setAttribute('aria-current', i === nu()));
-    el.querySelector('.links').addEventListener('click', () => naar(doel - 1));
-    el.querySelector('.rechts').addEventListener('click', () => naar(doel + 1));
-    bollen.forEach((k, i) => k.addEventListener('click', () => naar(i)));
+
+    /* elke vier seconden (zoals op de vorige site) de volgende foto, tot de bezoeker zelf bladert of op pauze drukt.
+       Wacht als de foto's niet in beeld zijn en start niet bij wie liever geen beweging ziet */
+    const pauze = el.querySelector('.pauze');
+    let klok, speelt = false, zichtbaar = true;
+    const speel = aan => {
+      speelt = aan; clearInterval(klok);
+      if (aan) klok = setInterval(() => { if (zichtbaar && !document.hidden) naar(doel + 1); }, 4000);
+      el.classList.toggle('stil', !aan);
+      pauze.setAttribute('aria-label', aan ? 'Pauzeer de foto\'s' : 'Laat de foto\'s automatisch schuiven');
+    };
+    new IntersectionObserver(([x]) => { zichtbaar = x.isIntersecting; }, { threshold: 0.3 }).observe(el);
+    pauze.addEventListener('click', () => speel(!speelt));
+    const zelf = i => { speel(false); naar(i); };
+    ['pointerdown', 'keydown'].forEach(s => lijst.addEventListener(s, () => speel(false), { passive: true }));
+    lijst.addEventListener('wheel', e => { if (e.deltaX) speel(false); }, { passive: true });
+    speel(!rustig.matches);
+
+    el.querySelector('.links').addEventListener('click', () => zelf(doel - 1));
+    el.querySelector('.rechts').addEventListener('click', () => zelf(doel + 1));
+    bollen.forEach((k, i) => k.addEventListener('click', () => zelf(i)));
     let rust;
     lijst.addEventListener('scroll', () => { toon(); clearTimeout(rust); rust = setTimeout(() => { doel = nu(); }, 150); }, { passive: true });
     $$('.pijl, .bollen', el).forEach(x => { x.hidden = false; });

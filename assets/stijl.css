@@ -81,8 +81,10 @@ main>.binnen:last-child{padding-bottom:4.5rem}
 .links{left:.5rem}.rechts{right:.5rem}
 .bollen{position:absolute;inset:auto 0 3.6rem;display:flex;justify-content:center}
 .bollen button{width:2rem;height:2rem;border:0;background:none;display:grid;place-items:center}
-.bollen button::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:#fff9;box-shadow:0 0 3px #000a}
-.bollen [aria-current=true]::before{background:#fff}
+.bollen button:not(.pauze)::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:#fff9;box-shadow:0 0 3px #000a}
+.bollen button[aria-current=true]:not(.pauze)::before{background:#fff}
+.pauze{color:#fff;font-size:.8rem;filter:drop-shadow(0 0 2px #000)}
+.slider:not(.stil) .pauze svg+svg,.slider.stil .pauze svg:first-child{display:none}
 
 /* lichtgrijze band met titel */
 .grijsband{background:var(--grijs);border-block:1px solid var(--lijn);padding:2.75rem 1.25rem;text-align:center}
