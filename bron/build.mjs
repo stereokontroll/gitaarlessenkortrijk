@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const bron = dirname(fileURLToPath(import.meta.url));
 const hoofdmap = join(bron, '..');
@@ -12,6 +13,8 @@ const doel = voorbeeld ? process.argv[voorbeeldIn + 1] : hoofdmap;
 
 const lees = p => readFileSync(join(bron, p), 'utf8');
 const site = JSON.parse(lees('site.json'));
+// verandert mee met de inhoud, zodat browsers na een aanpassing nooit een oud bestand uit hun cache gebruiken
+const versie = f => voorbeeld ? '' : '?v=' + createHash('sha256').update(readFileSync(join(hoofdmap, 'assets', f))).digest('hex').slice(0, 8);
 const stem = JSON.parse(lees('data/getuigenissen.json'));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -167,8 +170,8 @@ ${p.id === '404' ? '<meta name="robots" content="noindex">' : `<meta name="robot
 <link rel="icon" href="${r}assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${r}assets/logo/apple-touch-icon.png">
 <link rel="preload" href="${r}assets/fonts/dosis.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${r}assets/stijl.css">
-<script src="${r}assets/site.js" defer></script>
+<link rel="stylesheet" href="${r}assets/stijl.css${versie('stijl.css')}">
+<script src="${r}assets/site.js${versie('site.js')}" defer></script>
 ${p.id !== '404' ? `<script type="application/ld+json">${gegevens(p)}</script>\n` : ''}</head>
 <body class="p-${p.id}">
 <a class="spring" href="#inhoud">Ga naar de inhoud</a>
