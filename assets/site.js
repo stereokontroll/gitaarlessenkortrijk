@@ -9,8 +9,17 @@
   menuknop.addEventListener('click', () => zetMenu(!top.classList.contains('open')));
   addEventListener('keydown', e => { if (e.key === 'Escape' && top.classList.contains('open')) { zetMenu(false); menuknop.focus(); } });
 
-  /* de menubalk blijft bovenaan staan en wordt lager zodra je scrolt */
-  const zetBalk = () => top.classList.toggle('compact', scrollY > 24);
+  /* de menubalk wordt lager zodra je scrolt; op gsm (zie stijl.css) verdwijnt hij bij omlaag scrollen
+     en komt hij terug na een klein stukje omhoog */
+  let keerpunt = scrollY;
+  const zetBalk = () => {
+    const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+    top.classList.toggle('compact', y > 24);
+    if (y < 80 || top.classList.contains('open')) { top.classList.remove('weg'); keerpunt = y; return; }
+    const weg = top.classList.contains('weg');
+    if (weg ? y > keerpunt : y < keerpunt) keerpunt = y;
+    else if (Math.abs(y - keerpunt) > 12) { top.classList.toggle('weg', !weg); keerpunt = y; }
+  };
   addEventListener('scroll', zetBalk, { passive: true });
   zetBalk();
 

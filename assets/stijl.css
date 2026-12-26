@@ -48,7 +48,7 @@ button{cursor:pointer}
 .pijl:hover{text-decoration-thickness:3px}
 
 /* kop van de site */
-.top{background:var(--wit);display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;padding:0 var(--zij);position:sticky;top:0;z-index:10;--hoog:5.2rem;--laag:4rem;height:var(--hoog);transition:height .2s,margin .2s,box-shadow .2s}
+.top{background:var(--wit);display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;padding:0 var(--zij);position:sticky;top:0;z-index:10;--hoog:5.2rem;--laag:4rem;height:var(--hoog);transition:height .2s,margin .2s,box-shadow .2s,transform .25s}
 /* bij het scrollen: lagere balk; de marge vangt het verschil op, zodat de pagina niet verspringt */
 .top.compact{height:var(--laag);margin-bottom:calc(var(--hoog) - var(--laag));box-shadow:0 1px 0 #17120e26,0 6px 20px #17120e14}
 .top .icoon,.top .naam{transition:width .2s,height .2s}
@@ -237,6 +237,8 @@ form .klein{margin-top:.9rem}
   .toets{height:235px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* gsm, rechtop of gekanteld: de balk schuift weg bij omlaag scrollen en komt terug bij omhoog */
+@media(max-width:700px),(max-width:1060px) and (max-height:500px){.top.weg{transform:translateY(-100%);box-shadow:none}.top:has(:focus-visible){transform:none}}
 @media print{.top{position:static}}
 .kort{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem 3rem}
 .kort dt{font-weight:400;color:var(--zacht)}
