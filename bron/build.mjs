@@ -41,7 +41,7 @@ const wegwijzer = (r, a) => a.split(';').map(x => x.split('|')).map(([i, titel, 
 const slider = (r, a) => {
   const dia = a.split(';').map(x => x.split('|'));
   return `<section class="slider" aria-label="Foto's" data-slider>
-  <ul tabindex="0" aria-label="Foto's, schuif opzij voor meer">${dia.map(([naam, alt], i) => `<li>${foto(r, naam, '800,1600,2400', '2400x1200', alt, '100vw', i === 0 && 'eerst')}</li>`).join('')}</ul>
+  <ul tabindex="0" aria-label="Foto's, schuif opzij voor meer">${dia.map(([naam, alt, tekst], i) => `<li>${foto(r, naam, '800,1600,2400', '2400x1200', alt, '100vw', i === 0 && 'eerst')}${tekst ? `<p>${tekst}</p>` : ''}</li>`).join('')}</ul>
   <button type="button" class="pijl links" hidden aria-label="Vorige foto">${icoon('chevron-left')}</button><button type="button" class="pijl rechts" hidden aria-label="Volgende foto">${icoon('chevron-right')}</button>
   <div class="bollen" hidden><button type="button" class="pauze" aria-label="Pauzeer de foto's">${icoon('pause')}${icoon('play')}</button>${dia.map((_, i) => `<button type="button" aria-label="Foto ${i + 1} van ${dia.length}"></button>`).join('')}</div>
 </section>`;
