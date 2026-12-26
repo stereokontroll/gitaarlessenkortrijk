@@ -1,26 +1,41 @@
-<!--{"pad":"getuigenissen/","menu":"Getuigenissen","titel":"Getuigenissen van leerlingen | Gitaarlessen Serge","omschrijving":"Wat leerlingen en ouders vertellen over de gitaarlessen bij Serge in Kortrijk. Score 5,0 op Google."}-->
+<!--{"pad":"getuigenissen/","menu":"Getuigenissen","titel":"Getuigenissen van leerlingen - Gitaarlessen Serge Kortrijk","omschrijving":"Leerlingen en ouders over de gitaarlessen bij Serge in Kortrijk: beginners, late starters, kinderen vanaf 12 jaar en wie vastzat. Score 5,0 op Google."}-->
 <section class="kop veld">
   <div class="binnen kop-raster score-kop">
     <div>
       <h1>Wat leerlingen zeggen</h1>
-      <p class="lead">Ik kan hier zelf veel vertellen, maar zij doen het beter.</p>
+      <p class="lead">Ik kan hier zelf veel vertellen, maar zij doen het beter. Waar herken jij je in?</p>
+      <ul class="sprongen">{{sprongen}}</ul>
     </div>
-    <p class="score"><strong>{{score}}</strong><span>op Google, uit {{aantal}} beoordelingen</span></p>
+    <div class="score">
+      <p><strong data-score>{{score}}</strong><span>op Google, uit <span data-aantal>{{aantal}}</span> beoordelingen</span></p>
+      <p><a class="pijl" href="{{googleReviews}}" rel="noopener">Bekijk ze op Google</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band grijs" id="google-live" hidden>
+  <div class="binnen">
+    <h2>Nu op Google</h2>
+    <p class="klein">Vijf beoordelingen, rechtstreeks van Google Maps en in de volgorde die Google als meest relevant kiest.</p>
+    <div class="live"></div>
+  </div>
+</section>
+
+{{themas}}
+
+<section class="band veld">
+  <div class="binnen">
+    <h2>Uit mijn berichten</h2>
+    <ul class="bubbels">{{topberichten}}</ul>
+    <details class="meer"><summary>Toon alle {{aantalberichten}} berichtjes</summary><ul class="regels">{{berichten}}</ul></details>
   </div>
 </section>
 
 <section class="band">
   <div class="binnen">
-    <h2>Uit mijn berichten</h2>
-    <ul class="berichten">{{berichten}}</ul>
-  </div>
-</section>
-
-<section class="band grijs">
-  <div class="binnen">
-    <h2>Van Google</h2>
-    <div class="kolommen">{{reviews}}</div>
-    <p class="acties"><a class="knop" href="{{googleSchrijf}}" rel="noopener">Schrijf zelf een beoordeling</a> <a class="pijl" href="{{googleReviews}}" rel="noopener">Bekijk alles op Google</a></p>
+    <h2>En er is nog meer</h2>
+    <div class="raster">{{overige}}</div>
+    <p class="acties"><a class="knop" href="{{googleSchrijf}}" rel="noopener">Schrijf zelf een beoordeling</a></p>
   </div>
 </section>
 

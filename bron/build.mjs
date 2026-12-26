@@ -72,7 +72,7 @@ const foto = (r, naam, breedtes, maat, alt, sizes, direct) => {
   const b = breedtes.split(','), [w, h] = maat.split('x');
   return `<img src="${r}assets/img/${naam}-${b.at(-1)}.webp"${b.length > 1 ? ` srcset="${b.map(x => `${r}assets/img/${naam}-${x}.webp ${x}w`).join(', ')}" sizes="${sizes}"` : ''} width="${w}" height="${h}" alt="${esc(alt)}"${direct ? '' : ' loading="lazy"'}>`;
 };
-const film = (r, id, naam, maat, titel) => `<div class="film" data-film="${id}" data-titel="${esc(titel)}">${foto(r, naam, maat.split('x')[0], maat, '')}<a href="https://youtu.be/${id}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>${esc(titel)}</span></a></div>`;
+const film = (r, id, naam, maat, titel) => `<div class="film" data-film="${id}" data-titel="${esc(titel)}">${foto(r, naam, maat.split('x')[0], maat, '')}<button type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>${esc(titel)}</span></button><noscript><a href="https://youtu.be/${id}" rel="noopener">${esc(titel)} (op YouTube)</a></noscript></div>`;
 const prijzen = `<div class="prijzen">
       <div><h3>Reeks van 5 lessen</h3><p class="bedrag">€ ${site.prijs5}<span>per les</span></p><p>Samen ${site.prijs5 * 5} euro</p></div>
       <div><h3>10-beurtenkaart</h3><p class="bedrag">€ ${site.prijs10}<span>per les</span></p><p>Samen ${site.prijs10 * 10} euro</p></div>
@@ -80,14 +80,22 @@ const prijzen = `<div class="prijzen">
     </div>
     <p>Elke les duurt ${site.duur} minuten.</p>`;
 const naamNet = n => n.replace(/(^|\s)(\p{L})(\p{L}*)/gu, (_, s, a, b) => s + a.toUpperCase() + (b === b.toUpperCase() ? b.toLowerCase() : b));
-const review = v => {
-  const kort = []; let n = 0;
-  for (const p of v.tekst) { if (n && n + p.length > 420) break; kort.push(p); n += p.length; }
-  let rest = v.tekst.slice(kort.length);
-  if (rest.join('').length < 160) { kort.push(...rest); rest = []; }
-  const ps = a => a.map(p => `<p>${esc(p)}</p>`).join('');
-  return `<blockquote>${ps(kort)}${rest.length ? `<details><summary>Lees verder</summary>${ps(rest)}</details>` : ''}<footer>${esc(naamNet(v.naam))}</footer></blockquote>`;
-};
+const alineas = a => a.map(p => `<p>${esc(p)}</p>`).join('');
+const wie = v => `<footer>${esc(naamNet(v.naam))}</footer>`;
+const review = v => `<blockquote>${alineas(v.tekst)}${wie(v)}</blockquote>`;
+// Met een uitgelichte zin: die groot, de volledige tekst achter een klik.
+const uitgelicht = (v, groot) => v.uitgelicht
+  ? `<blockquote class="${groot ? 'blikvanger' : ''}"><p class="zin">‘${esc(v.uitgelicht[0].toUpperCase() + v.uitgelicht.slice(1))}’</p>${wie(v)}<details><summary>Lees het hele verhaal</summary>${alineas(v.tekst)}</details></blockquote>`
+  : review(v);
+const zoek = n => { const v = stem.reviews.find(x => x.naam === n); if (!v) throw new Error(`Getuigenis niet gevonden: ${n}`); return v; };
+const themas = stem.themas.map((t, i) => `<section class="band thema${i % 2 ? ' grijs' : ''}" id="${t.id}">
+  <div class="binnen verhaal">
+    <div class="vraag"><h2>${esc(t.vraag)}</h2><p>${esc(t.antwoord)}</p></div>
+    <div>${uitgelicht(zoek(t.namen[0]), true)}<div class="paar">${t.namen.slice(1).map(n => uitgelicht(zoek(n))).join('')}</div></div>
+  </div>
+</section>`).join('\n');
+const inThema = new Set(stem.themas.flatMap(t => t.namen));
+const bericht = b => `<li><q>${esc(b.tekst)}</q> <span>${esc(b.wie)}</span></li>`;
 const oproep = r => `<section class="oproep">
   <div class="tekst">
     <h2>Goesting gekregen?</h2>
@@ -103,19 +111,38 @@ const vul = (p, r) => p.inhoud
   .replaceAll('{{prijzen}}', prijzen).replaceAll('{{oproep}}', oproep(r))
   .replace(/\{\{foto:([^}]*)\}\}/g, (_, a) => foto(r, ...a.split('|')))
   .replace(/\{\{film:([^}]*)\}\}/g, (_, a) => film(r, ...a.split('|')))
-  .replace(/\{\{kies:([^}]*)\}\}/g, (_, n) => review(stem.reviews.find(v => v.naam === n)))
-  .replace('{{reviews}}', () => stem.reviews.map(review).join('\n'))
-  .replace('{{berichten}}', () => stem.berichten.map(b => `<li><q>${esc(b.tekst)}</q> <span>${esc(b.wie)}</span></li>`).join('\n'))
+  .replace(/\{\{kies:([^}]*)\}\}/g, (_, n) => review(zoek(n)))
+  .replace('{{themas}}', () => themas)
+  .replace('{{sprongen}}', () => stem.themas.map(t => `<li><a href="#${t.id}">${esc(t.vraag)}</a></li>`).join(''))
+  .replace('{{overige}}', () => stem.reviews.filter(v => !inThema.has(v.naam)).map(review).join(''))
+  .replace('{{topberichten}}', () => stem.berichten.filter(b => b.top).map(bericht).join(''))
+  .replace('{{berichten}}', () => stem.berichten.map(bericht).join(''))
+  .replaceAll('{{aantalberichten}}', stem.berichten.length)
   .replaceAll('{{score}}', stem.score).replaceAll('{{aantal}}', stem.aantal)
   .replaceAll('{{r}}', r)
   .replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in site)) throw new Error(`Onbekend veld ${m} in ${p.id}`); return esc(site[k]); });
 
-const gegevens = JSON.stringify({
-  '@context': 'https://schema.org', '@type': 'LocalBusiness', name: site.naam, url: `${site.url}/`,
-  image: `${site.url}/assets/img/delen.jpg`, telephone: site.telefoonLink, email: site.email,
-  priceRange: `€${site.prijs10}-€${site.prijs5} per les`,
-  address: { '@type': 'PostalAddress', streetAddress: site.straat, addressLocality: site.gemeente, addressCountry: 'BE' },
-});
+const gegevens = p => {
+  const adres = `${site.url}/${p.pad}`;
+  const zaak = {
+    '@type': 'LocalBusiness', '@id': `${site.url}/#organization`, name: site.naam, url: `${site.url}/`,
+    description: paginas[0].omschrijving, slogan: 'Let’s play the guitar',
+    logo: `${site.url}/assets/logo/apple-touch-icon.png`, image: `${site.url}/assets/img/delen.jpg`,
+    telephone: site.telefoonLink, email: site.email, hasMap: site.googleReviews,
+    priceRange: `€${site.prijs10}-€${site.prijs5} per les`, founder: { '@type': 'Person', name: 'Serge', jobTitle: 'Gitaarleraar' },
+    address: { '@type': 'PostalAddress', streetAddress: site.straat, addressLocality: site.gemeente, addressCountry: 'BE' },
+    areaServed: { '@type': 'City', name: site.gemeente }, knowsLanguage: 'nl',
+    makesOffer: [[`Reeks van 5 gitaarlessen`, site.prijs5 * 5, 5], [`10-beurtenkaart gitaarles`, site.prijs10 * 10, 10]].map(([naam, prijs, n]) => ({
+      '@type': 'Offer', name: naam, price: prijs, priceCurrency: 'EUR',
+      itemOffered: { '@type': 'Service', serviceType: 'Privé gitaarles', name: naam, description: `${n} privélessen van ${site.duur} minuten, akoestische of elektrische gitaar, zonder notenleer` },
+    })),
+  };
+  const graaf = [zaak,
+    { '@type': 'WebSite', '@id': `${site.url}/#website`, url: `${site.url}/`, name: site.naam, inLanguage: 'nl-BE', publisher: { '@id': zaak['@id'] } },
+    { '@type': 'WebPage', '@id': adres, url: adres, name: p.titel, description: p.omschrijving, inLanguage: 'nl-BE', isPartOf: { '@id': `${site.url}/#website` }, about: { '@id': zaak['@id'] } }];
+  if (p.pad) graaf.push({ '@type': 'BreadcrumbList', itemListElement: [['Home', `${site.url}/`], [p.menu ?? 'Privacy', adres]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graaf }).replaceAll('<', '\\u003c');
+};
 
 const pagina = p => {
   const r = p.id === 'home' ? './' : p.id === '404' ? '/' : '../';
@@ -128,9 +155,13 @@ const pagina = p => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(p.titel)}</title>
 <meta name="description" content="${esc(p.omschrijving)}">
-${p.id === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${site.url}/${p.pad}">`}
+${p.id === '404' ? '<meta name="robots" content="noindex">' : `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="${site.url}/${p.pad}">
+<meta property="og:url" content="${site.url}/${p.pad}">`}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_BE">
+<meta property="og:site_name" content="${site.naam}">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="${esc(p.titel)}">
 <meta property="og:description" content="${esc(p.omschrijving)}">
 <meta property="og:image" content="${site.url}/assets/img/delen.jpg">
@@ -140,7 +171,7 @@ ${p.id === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canoni
 <link rel="preload" href="${r}assets/fonts/dosis.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${r}assets/stijl.css">
 <script src="${r}assets/site.js" defer></script>
-${p.id === 'home' ? `<script type="application/ld+json">${gegevens}</script>\n` : ''}</head>
+${p.id !== '404' ? `<script type="application/ld+json">${gegevens(p)}</script>\n` : ''}</head>
 <body class="p-${p.id}">
 <a class="spring" href="#inhoud">Ga naar de inhoud</a>
 ${lees('logo.svg')}
@@ -175,6 +206,24 @@ for (const p of paginas) {
 }
 if (!voorbeeld) {
   writeFileSync(join(doel, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas.filter(p => p.id !== '404').map(p => `<url><loc>${site.url}/${p.pad}</loc></url>`).join('\n')}\n</urlset>\n`);
+  const kaal = h => h.replace(/<[^>]+>/g, ' ').replace(/\{\{\w+\}\}/g, '').replace(/\s+/g, ' ').trim();
+  writeFileSync(join(doel, 'llms.txt'), `# ${site.naam}
+
+> ${paginas[0].omschrijving}
+
+- Lesgever: Serge, gitarist met jarenlange podiumervaring
+- Waar: ${site.straat}, ${site.gemeente}, op honderd meter van Ring Shopping Kortrijk. De lessen gaan door bij Serge thuis.
+- Voor wie: iedereen vanaf 12 jaar, beginners en gevorderden
+- Vorm: privéles, één op één, ${site.duur} minuten, akoestische of elektrische gitaar, zonder notenleer
+- Prijs: reeks van 5 lessen aan ${site.prijs5} euro per les, 10-beurtenkaart aan ${site.prijs10} euro per les
+- Kennismaking: vrijblijvend gesprek
+- Lesmomenten: op afspraak
+- Contact: ${site.telefoon}, ${site.email}
+
+## Pagina's
+
+${paginas.filter(p => p.menu).map(p => `- [${kaal(p.menu)}](${site.url}/${p.pad}): ${p.omschrijving}`).join('\n')}
+`);
   writeFileSync(join(doel, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 }
 console.log(`${paginas.length} pagina's gebouwd in ${doel}`);

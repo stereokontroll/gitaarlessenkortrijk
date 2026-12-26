@@ -128,13 +128,37 @@
   }));
 
   /* YouTube pas laden na een klik */
-  $$('[data-film] a').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault();
-    const vak = a.parentElement, f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${vak.dataset.film}?autoplay=1&rel=0`;
-    f.title = vak.dataset.titel; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin';
-    vak.replaceChildren(f); f.focus();
-  }));
+  $$('[data-film] button').forEach(knop => {
+    knop.hidden = false;
+    knop.addEventListener('click', () => {
+      const vak = knop.parentElement, f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${vak.dataset.film}?autoplay=1&rel=0`;
+      f.title = vak.dataset.titel; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+      vak.replaceChildren(f); f.focus();
+    });
+  });
+
+  /* actuele Google-beoordelingen, als er een sleutel is ingesteld */
+  const live = document.getElementById('google-live');
+  if (live) (async () => {
+    try {
+      const antw = await fetch('live.php');
+      if (!antw.ok) return;
+      const g = await antw.json();
+      if (!g.score) return;
+      document.querySelector('[data-score]').textContent = g.score.toLocaleString('nl-BE', { minimumFractionDigits: 1 });
+      document.querySelector('[data-aantal]').textContent = g.aantal;
+      const el = (tag, eig = {}, ...kind) => { const e = Object.assign(document.createElement(tag), eig); e.append(...kind); return e; };
+      const veilig = u => /^https:\/\//.test(u) ? u : '#';
+      live.querySelector('.live').append(...g.reviews.map(r => el('blockquote', {},
+        el('footer', {},
+          el('img', { src: veilig(r.foto), alt: '', width: 44, height: 44, referrerPolicy: 'no-referrer' }),
+          el('div', {}, el('a', { href: veilig(r.profiel), rel: 'noopener', textContent: r.naam }), el('span', { textContent: `${r.sterren} van 5 sterren, ${r.wanneer}` }))),
+        el('p', { textContent: r.tekst }),
+        el('p', {}, el('a', { href: veilig(r.link), rel: 'noopener', textContent: 'Bekijk op Google Maps' })))));
+      live.hidden = !g.reviews.length;
+    } catch { /* geen verbinding: de vaste getuigenissen volstaan */ }
+  })();
 
   /* contactformulier versturen zonder de pagina te verlaten */
   const form = document.getElementById('contactformulier');

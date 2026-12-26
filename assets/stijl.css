@@ -17,6 +17,7 @@ h1,h2,h3,p,ul,dl,dd,figure,blockquote{margin:0;padding:0}
 ul{list-style:none}
 h1,h2,h3{font-family:var(--kop);font-weight:700;line-height:1.02;text-wrap:balance}
 h1{font-size:clamp(3.1rem,8.2vw,7.25rem);line-height:.92;letter-spacing:-.02em}
+h1 .sub{display:block;font-size:.34em;line-height:1.15;letter-spacing:0;margin-bottom:.45em}
 h2{font-size:clamp(2.1rem,4.4vw,3.6rem);letter-spacing:-.01em}
 h3{font-size:1.5rem}
 p{text-wrap:pretty}
@@ -122,16 +123,30 @@ blockquote footer{font-weight:650;margin-top:.7rem}
 blockquote p+p{margin-top:.7rem}
 summary{cursor:pointer;font-weight:650;text-decoration:underline;text-underline-offset:.2em;margin-top:.5rem;padding:.35rem 0}
 details p{margin-top:.7rem}
-.berichten{display:flex;flex-wrap:wrap;gap:.55rem 1.6rem;margin-top:2rem;font:600 clamp(1.3rem,2.1vw,1.75rem)/1.25 var(--kop)}
-.berichten li{max-width:100%}
-.berichten q{quotes:"‘" "’"}
-.berichten span{font:500 .95rem Figtree,sans-serif;color:var(--zacht)}
-.berichten li:nth-child(7n+6) q{background:var(--honing);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.02em .3em;border-radius:.25em}
-.kolommen{columns:3 19rem;column-gap:1.25rem;margin:2.25rem 0 2rem}
-.kolommen blockquote{break-inside:avoid;background:var(--wit);border-radius:1rem;padding:1.4rem 1.5rem;margin-bottom:1.25rem;overflow-wrap:break-word}
-.score{display:flex;flex-direction:column}
-.score strong{font:700 clamp(6rem,15vw,12rem)/.8 var(--kop);letter-spacing:-.04em}
-.score span{margin-top:1.2rem;font-weight:600}
+.sprongen{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.9rem}
+.sprongen a{display:block;border:2px solid;border-radius:99px;padding:.6rem 1.15rem;font-weight:650;text-decoration:none;line-height:1.25}
+.sprongen a:hover{background:var(--inkt);color:var(--wit);border-color:var(--inkt)}
+.vraag p{margin-top:.8rem;max-width:26rem}
+.zin{font:600 1.45rem/1.25 var(--kop)}
+.blikvanger .zin{font-size:clamp(1.9rem,3.6vw,3.1rem);line-height:1.08;font-weight:700;letter-spacing:-.01em}
+.paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25rem clamp(1.75rem,3.5vw,3rem);margin-top:2.75rem}
+.paar blockquote:only-child{grid-column:1/-1}
+.paar blockquote,.raster blockquote{border-top:1px solid #a89d95;padding-top:1.15rem}
+.raster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.25rem clamp(1.75rem,3.5vw,3rem);margin:2.5rem 0}
+.bubbels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem 1.4rem;margin:2.25rem 0 1.75rem;align-items:start}
+.bubbels li{background:var(--wit);color:var(--inkt);border-radius:1.4rem 1.4rem 1.4rem .25rem;padding:1.05rem 1.3rem 1rem;font:600 1.3rem/1.25 var(--kop)}
+.bubbels span{display:block;margin-top:.35rem;font:500 .9rem Figtree,sans-serif;color:var(--zacht)}
+.bubbels q,.regels q{quotes:none}
+.regels{columns:2 20rem;column-gap:3rem;margin-top:1rem}
+.regels li{break-inside:avoid;padding:.5rem 0;border-bottom:1px solid}
+.live{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:2.25rem 3rem;margin-top:2rem}
+.live footer{display:flex;gap:.8rem;align-items:center;margin:0 0 .8rem}
+.live footer span{display:block;font-weight:400;font-size:.9rem;color:var(--zacht)}
+.live img{border-radius:50%}
+.live>blockquote>p:first-of-type{white-space:pre-line}
+.score{display:grid;gap:1rem}
+.score strong{display:block;font:700 clamp(6rem,15vw,12rem)/.8 var(--kop);letter-spacing:-.04em}
+.score p>span{display:block;margin-top:1.4rem;font-weight:600}
 
 /* binnenpagina's */
 .kop{padding:clamp(2.5rem,6vw,5.5rem) var(--rand) clamp(3rem,6vw,5.5rem)}
@@ -150,11 +165,11 @@ details p{margin-top:.7rem}
 .films{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:2.25rem 0 1.25rem}
 .film{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:1.25rem;background:#000}
 .film img,.film iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
-.film a{position:absolute;inset:0;display:flex;align-items:flex-end;gap:.8rem;padding:1.2rem;color:var(--wit);font:700 1.5rem/1.2 var(--kop);text-decoration:none;background:linear-gradient(transparent 35%,rgb(0 0 0/.8))}
-.film a:focus-visible{outline-offset:-6px;border-radius:1.25rem}
+.film button,.film noscript a{border:0;width:100%;text-align:left;cursor:pointer;position:absolute;inset:0;display:flex;align-items:flex-end;gap:.8rem;padding:1.2rem;color:var(--wit);font:700 1.5rem/1.2 var(--kop);text-decoration:none;background:linear-gradient(transparent 35%,rgb(0 0 0/.8))}
+.film button:focus-visible{outline-offset:-6px;border-radius:1.25rem}
 .film svg{width:3.2rem;height:3.2rem;flex:none;padding:.65rem;border-radius:50%;background:var(--honing);fill:var(--inkt);transition:transform .15s}
-.film a:hover svg{transform:scale(1.1)}
-.film a span{padding-bottom:.75rem}
+.film button:hover svg{transform:scale(1.1)}
+.film button span{padding-bottom:.75rem}
 
 /* contact */
 .tel a{font:700 clamp(2.9rem,8vw,6.5rem)/1 var(--kop);letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
@@ -193,7 +208,7 @@ form .klein{margin-top:.9rem}
   .oproep img{aspect-ratio:16/9}
   .oproep .tekst{padding-inline:var(--rand)}
   .duo .tekst{padding:3rem var(--rand) 3.5rem}
-  .feiten,.prijzen,.drie{grid-template-columns:minmax(0,1fr)}
+  .feiten,.prijzen,.drie,.paar,.raster,.bubbels{grid-template-columns:minmax(0,1fr)}
   .verhaal{gap:.9rem}.verhaal h2:not(:first-child){margin-top:2.2rem}
   .prijzen{gap:2.25rem}
   .voet .binnen{grid-template-columns:1fr}
@@ -215,3 +230,10 @@ form .klein{margin-top:.9rem}
   .toets{height:235px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.kort{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem 3rem}
+.kort dt{font-weight:400;color:var(--zacht)}
+.kort dd{font:700 1.5rem/1.2 var(--kop);margin-top:.2rem}
+@media(max-width:900px){.kort{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 1.5rem}.kort dd{font-size:1.3rem}}
+.raster blockquote:last-child:nth-child(3n+1){grid-column:1/-1}
+@media(max-width:900px){.thema .verhaal{gap:1.9rem}}
+@media(max-width:380px){.kort{grid-template-columns:minmax(0,1fr)}}
