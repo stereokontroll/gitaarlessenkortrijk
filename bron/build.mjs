@@ -156,8 +156,7 @@ for (const p of paginas) {
   if (voorbeeld && p.id === 'home') html = html.replace('</title>', '</title>\n<meta name="claude:search" content="Voorbeeldversie van een website voor privé gitaarlessen, met een fotoslider, uitleg over de lessen, prijzen, getuigenissen en contact. Rustig wit en donkergrijs, met een groot logo bovenaan.">');
   // de voorbeeldomgeving laat geen kaders van andere sites toe
   if (voorbeeld && p.id === 'contact') html = html
-    .replace('<button class="knop" type="button" hidden>Toon de kaart</button>', `<a class="knop" href="${esc(site.kaart)}" rel="noopener">Open in Google Maps</a>`)
-    .replace('De kaart komt van Google Maps en laadt pas als je op de knop klikt.', 'In dit voorbeeld kan de kaart niet laden. Op de echte website staat hier de knop "Toon de kaart" en verschijnt de kaart in dit vlak.');
+    .replace('<button class="knop" type="button" hidden>Toon de kaart</button>', `<a class="knop" href="${esc(site.kaart)}" rel="noopener">Open in Google Maps</a>`);
   mkdirSync(dirname(join(doel, uit)), { recursive: true });
   writeFileSync(join(doel, uit), html);
 }
