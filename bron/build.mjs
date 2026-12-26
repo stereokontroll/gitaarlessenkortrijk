@@ -95,7 +95,7 @@ const themas = stem.themas.map((t, i) => `<section class="band thema${i % 2 ? ' 
   </div>
 </section>`).join('\n');
 const inThema = new Set(stem.themas.flatMap(t => t.namen));
-const bericht = b => `<li><q>${esc(b.tekst)}</q> <span>${esc(b.wie)}</span></li>`;
+const bericht = (b, i) => `<li${i < 9 ? '' : ' hidden'}><q>${esc(b.tekst).replace(/ (?=\p{Extended_Pictographic})/gu, "&nbsp;")}</q> <span>${esc(b.wie)}</span></li>`;
 const oproep = r => `<section class="oproep">
   <div class="tekst">
     <h2>Goesting gekregen?</h2>
@@ -115,9 +115,7 @@ const vul = (p, r) => p.inhoud
   .replace('{{themas}}', () => themas)
   .replace('{{sprongen}}', () => stem.themas.map(t => `<li><a href="#${t.id}">${esc(t.vraag)}</a></li>`).join(''))
   .replace('{{overige}}', () => stem.reviews.filter(v => !inThema.has(v.naam)).map(review).join(''))
-  .replace('{{topberichten}}', () => stem.berichten.filter(b => b.top).map(bericht).join(''))
-  .replace('{{berichten}}', () => stem.berichten.map(bericht).join(''))
-  .replaceAll('{{aantalberichten}}', stem.berichten.length)
+  .replace('{{berichten}}', () => [...stem.berichten.filter(b => b.top), ...stem.berichten.filter(b => !b.top)].map(bericht).join(''))
   .replaceAll('{{score}}', stem.score).replaceAll('{{aantal}}', stem.aantal)
   .replaceAll('{{r}}', r)
   .replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in site)) throw new Error(`Onbekend veld ${m} in ${p.id}`); return esc(site[k]); });

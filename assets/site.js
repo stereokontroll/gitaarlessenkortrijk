@@ -138,6 +138,18 @@
     });
   });
 
+  /* telkens negen berichtjes meer tonen */
+  const meer = document.querySelector('[data-meer]');
+  if (meer) {
+    meer.hidden = false;
+    meer.addEventListener('click', () => {
+      const rest = $$('.bubbels li[hidden]');
+      const nieuw = rest.length <= 11 ? rest : rest.slice(0, 9); // geen los restje achterlaten
+      nieuw.forEach(li => { li.hidden = false; });
+      if (nieuw.length === rest.length) { meer.hidden = true; nieuw[0].tabIndex = -1; nieuw[0].focus({ preventScroll: true }); }
+    });
+  }
+
   /* actuele Google-beoordelingen, als er een sleutel is ingesteld */
   const live = document.getElementById('google-live');
   if (live) (async () => {
