@@ -115,8 +115,8 @@ ${p.id === '404' ? '<meta name="robots" content="noindex">' : `<meta name="robot
 <meta property="og:description" content="${esc(p.omschrijving)}">
 <meta property="og:image" content="${site.url}/assets/img/delen.jpg">
 <meta name="theme-color" content="#343538">
-<link rel="icon" href="${r}assets/logo/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="${r}assets/logo/apple-touch-icon.png">
+<link rel="icon" href="${r}assets/logo/favicon.svg${versie('logo/favicon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${r}assets/logo/apple-touch-icon.png${versie('logo/apple-touch-icon.png')}">
 <link rel="preload" href="${r}assets/fonts/dosis.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${r}assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${r}assets/stijl.css${versie('stijl.css')}">
