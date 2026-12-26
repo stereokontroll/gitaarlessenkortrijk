@@ -75,8 +75,10 @@ main>.binnen:last-child{padding-bottom:4.5rem}
 .slider{position:relative;background:#111}
 .slider ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .slider ul::-webkit-scrollbar{display:none}
-.slider li{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.slider li{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
 .slider img{width:100%;height:clamp(15rem,41vw,min(38rem,68svh));object-fit:cover;object-position:50% 12%;border-radius:0}
+/* tekst op de foto, rechtsonder; op smalle schermen in het midden boven de bolletjes */
+.slider p{position:absolute;right:var(--zij);bottom:5.25rem;padding:.55rem 1.4rem .65rem;border-radius:var(--rond-klein);background:#343538d9;color:#fff;font:600 clamp(1.3rem,2.6vw,2rem)/1.2 var(--titel)}
 .pijl{position:absolute;top:50%;translate:0 -50%;display:grid;place-items:center;width:3rem;height:3rem;border:0;background:none;color:#fff;font-size:1.6rem}
 .slider .pijl{filter:drop-shadow(0 1px 3px #000)}
 .slider .pijl:hover{background:#0006}
@@ -222,6 +224,8 @@ form .knop:disabled{opacity:.6}
   .logoband{padding-block:1.1rem 1rem}.logoband a{gap:.7rem}
   .binnen{padding-top:3rem}
   .titelkaart{margin-top:-2.75rem;padding:1.5rem 1rem}.bollen{bottom:2.9rem}
+  .slider p{right:auto;left:50%;translate:-50% 0;bottom:5rem;padding:.35rem 1rem .45rem;white-space:nowrap}
+  .slider .pijl{top:36%}
   .brief,.films,.drie,.bubbels{grid-template-columns:minmax(0,1fr)}
   /* gsm: iconen links, tekst rechts, zodat je minder moet scrollen */
   .kaarten{grid-template-columns:minmax(0,1fr);gap:.7rem;text-align:left}
