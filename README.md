@@ -10,6 +10,7 @@ De website van [Gitaarlessen Serge](https://www.gitaarlessenkortrijk.be). Gewone
 | Prijzen, lesduur, telefoon, adres | `bron/site.json` |
 | Getuigenissen en Google-score | `bron/data/getuigenissen.json` |
 | Kleuren en vormgeving | `assets/stijl.css` |
+| Foto's in de slider bovenaan | `bron/paginas/home.html`, foto's in `assets/img/` |
 | Adres waar het formulier naartoe mailt | `contact/verstuur.php` |
 
 Daarna bouw je de pagina's opnieuw (vereist [Node.js](https://nodejs.org), verder niets):

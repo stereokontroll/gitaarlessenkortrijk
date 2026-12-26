@@ -1,42 +1,31 @@
 <!--{"pad":"getuigenissen/","menu":"Getuigenissen","titel":"Getuigenissen van leerlingen - Gitaarlessen Serge Kortrijk","omschrijving":"Leerlingen en ouders over de gitaarlessen bij Serge in Kortrijk: beginners, late starters, kinderen vanaf 12 jaar en wie vastzat. Score 5,0 op Google."}-->
-<section class="kop veld">
-  <div class="binnen kop-raster score-kop">
-    <div>
-      <h1>Wat leerlingen zeggen</h1>
-      <p class="lead">Ik kan hier zelf veel vertellen, maar zij doen het beter. Waar herken jij je in?</p>
-      <ul class="sprongen">{{sprongen}}</ul>
-    </div>
+<section class="binnen">
+  <h1>Getuigenissen</h1>
+  <div class="google">
     <div class="score">
-      <p><strong data-score>{{score}}</strong><span>op Google, uit <span data-aantal>{{aantal}}</span> beoordelingen</span></p>
-      <p><a class="pijl" href="{{googleReviews}}" rel="noopener">Bekijk ze op Google</a></p>
+      <p class="zaak">Gitaarlessen Serge</p>
+      <p><strong data-score>{{score}}</strong> <span class="sterren" aria-hidden="true">★★★★★</span></p>
+      <p>Gebaseerd op <span data-aantal>{{aantal}}</span> beoordelingen op Google</p>
+      <p><a class="meer" href="{{googleReviews}}" rel="noopener">Bekijk ze op Google</a></p>
+      <p><a class="knop" href="{{googleSchrijf}}" rel="noopener">Schrijf een beoordeling</a></p>
+    </div>
+    <div class="rij" data-rij>
+      <ul tabindex="0" role="group" aria-label="Beoordelingen, schuif opzij voor meer">{{reviews}}</ul>
+      <button type="button" class="pijl links" hidden aria-label="Vorige beoordelingen">{{icoon:chevron-left}}</button><button type="button" class="pijl rechts" hidden aria-label="Volgende beoordelingen">{{icoon:chevron-right}}</button>
     </div>
   </div>
 </section>
 
-<section class="band grijs" id="google-live" hidden>
-  <div class="binnen">
-    <h2>Nu op Google</h2>
-    <p class="klein">Vijf beoordelingen, rechtstreeks van Google Maps en in de volgorde die Google als meest relevant kiest.</p>
-    <div class="live"></div>
-  </div>
+<section class="binnen" id="google-live" hidden>
+  <h2>Nu op Google</h2>
+  <p class="klein midden">Vijf beoordelingen, rechtstreeks van Google Maps en in de volgorde die Google als meest relevant kiest.</p>
+  <div class="live"></div>
 </section>
 
-{{themas}}
-
-<section class="band veld">
-  <div class="binnen">
-    <h2>Uit mijn berichten</h2>
-    <ul class="bubbels">{{berichten}}</ul>
-    <button type="button" class="knop" data-meer hidden>Toon meer</button>
-  </div>
-</section>
-
-<section class="band">
-  <div class="binnen">
-    <h2>En er is nog meer</h2>
-    <div class="raster">{{overige}}</div>
-    <p class="acties"><a class="knop" href="{{googleSchrijf}}" rel="noopener">Schrijf zelf een beoordeling</a></p>
-  </div>
+<section class="binnen">
+  <h2>Uit mijn berichten</h2>
+  <ul class="bubbels">{{berichten}}</ul>
+  <p class="midden"><button type="button" class="knop" data-meer hidden>Toon meer</button></p>
 </section>
 
 {{oproep}}

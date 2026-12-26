@@ -1,44 +1,41 @@
 <!--{"pad":"contact/","menu":"Contact","titel":"Contact | Gitaarlessen Serge Kortrijk","omschrijving":"Interesse in gitaarles bij Serge? Stuur een mail of een bericht, of bel 0497 812 440. Touwslagersstraat 16, Kortrijk."}-->
-<section class="kop veld">
-  <div class="binnen">
-    <h1>Zin om te starten?</h1>
-    <p class="lead">Stuur mij een mailtje en vertel kort wat je graag wil leren spelen. Bellen mag ook.</p>
-  </div>
-</section>
-
-<section class="band">
-  <div class="binnen contact-raster">
+<section class="binnen">
+  <h1>Contact</h1>
+  <div class="contact">
     <div class="gegevens">
-      <h2>Bel of mail mij</h2>
-      <p class="groot"><a href="tel:{{telefoonLink}}">{{telefoon}}</a><a href="mailto:{{email}}">{{email}}</a></p>
-      <h2>Waar te vinden?</h2>
-      <address>{{straat}}<br>{{gemeente}}</address>
-      <p>Op honderd meter stappen van Ring Shopping Kortrijk.</p>
-      <p><a class="pijl" href="{{kaart}}" rel="noopener">Open in Google Maps</a></p>
+      <h2>Contactgegevens</h2>
+      <ul class="wegwijzer">
+        <li><a href="mailto:{{email}}"><span class="rond">{{icoon:envelope}}</span><span>{{email}}</span><b class="meer">Mail mij</b></a></li>
+        <li><a href="tel:{{telefoonLink}}"><span class="rond">{{icoon:phone}}</span><span>{{telefoon}}</span><b class="meer">Bel mij</b></a></li>
+      </ul>
     </div>
-    <form action="verstuur.php" method="post" id="contactformulier">
-      <h2>Stuur een bericht</h2>
-      <label for="naam">Jouw naam</label>
-      <input id="naam" name="naam" autocomplete="name" required maxlength="100">
-      <label for="email">Jouw e-mailadres</label>
-      <input id="email" name="email" type="email" autocomplete="email" required maxlength="150">
-      <label for="telefoon">Jouw telefoonnummer <span>(mag, moet niet)</span></label>
-      <input id="telefoon" name="telefoon" type="tel" autocomplete="tel" maxlength="40">
-      <label for="bericht">Bericht</label>
-      <textarea id="bericht" name="bericht" rows="6" required maxlength="4000"></textarea>
-      <div class="pot" aria-hidden="true"><label for="website">Laat dit veld leeg</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-      <button class="knop" type="submit">Verstuur bericht</button>
-      <noscript><p>Dit formulier werkt alleen met JavaScript. Mail mij gerust op <a href="mailto:{{email}}">{{email}}</a>.</p></noscript>
-      <p class="melding" role="status" aria-live="polite"></p>
-      <p class="klein">Ik gebruik je gegevens alleen om je te antwoorden. Meer daarover lees je in de <a href="{{r}}privacy/">privacyverklaring</a>.</p>
-    </form>
+    <div class="vinden">
+      <h2>Waar te vinden?</h2>
+      <p class="midden"><a href="{{kaart}}" rel="noopener">{{straat}}, {{gemeente}}</a><br>Op honderd meter stappen van Ring Shopping Kortrijk</p>
+      <div class="kaart" data-kaart="{{kaartKader}}">
+        {{icoon:location-dot}}
+        <button class="knop" type="button" hidden>Toon de kaart</button>
+        <noscript><a class="knop" href="{{kaart}}" rel="noopener">Open in Google Maps</a></noscript>
+        <p class="klein">De kaart komt van Google Maps en laadt pas als je op de knop klikt.</p>
+      </div>
+    </div>
+    <div class="schrijf">
+      <h2>Contacteer mij</h2>
+  <form action="verstuur.php" method="post" id="contactformulier">
+    <label for="naam">Jouw naam</label>
+    <input id="naam" name="naam" autocomplete="name" required maxlength="100">
+    <label for="email">Jouw e-mailadres</label>
+    <input id="email" name="email" type="email" autocomplete="email" required maxlength="150">
+    <label for="telefoon">Jouw telefoonnummer <span>(mag, moet niet)</span></label>
+    <input id="telefoon" name="telefoon" type="tel" autocomplete="tel" maxlength="40">
+    <label for="bericht">Bericht</label>
+    <textarea id="bericht" name="bericht" rows="6" required maxlength="4000"></textarea>
+    <div class="pot" aria-hidden="true"><label for="website">Laat dit veld leeg</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    <button class="knop" type="submit">Verstuur bericht</button>
+    <noscript><p>Dit formulier werkt alleen met JavaScript. Mail mij gerust op <a href="mailto:{{email}}">{{email}}</a>.</p></noscript>
+    <p class="melding" role="status" aria-live="polite"></p>
+    <p class="klein">Ik gebruik je gegevens alleen om je te antwoorden. Meer daarover lees je in de <a href="{{r}}privacy/">privacyverklaring</a>.</p>
+  </form>
+    </div>
   </div>
-</section>
-
-<section class="kaart" data-kaart="{{kaartKader}}">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5a8 8 0 0 0-8 8c0 5.7 8 13 8 13s8-7.3 8-13a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
-  <h2>{{straat}}, {{gemeente}}</h2>
-  <button class="knop" type="button" hidden>Toon de kaart</button>
-  <noscript><a class="knop" href="{{kaart}}" rel="noopener">Open in Google Maps</a></noscript>
-  <p class="klein">De kaart komt van Google Maps en laadt pas als je op de knop klikt.</p>
 </section>
