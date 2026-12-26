@@ -236,7 +236,9 @@ form .knop:disabled{opacity:.6}
   .rij .review{flex-basis:92%}
   .contact .wegwijzer a{font-size:.95rem}
   form{padding:1.25rem}
-  .prijzen{gap:.9rem}.prijzen div{padding:1.2rem .6rem}.prijzen strong{display:block}
+  .prijzen{gap:.9rem}.prijzen div{padding:1.2rem .35rem}
+  /* titels op één regel, zodat beide kaartjes gelijk blijven */
+  .prijzen h3{font-size:clamp(.95rem,4.8vw,1.35rem);white-space:nowrap}.prijzen strong{display:block}
 }
 @media(max-width:760px) and (scripting:none){.menuknop{display:none}.balk{height:auto;position:static}.balk nav{display:block;position:static}.balk ul{display:flex;flex-wrap:wrap;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
