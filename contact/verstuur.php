@@ -37,10 +37,10 @@ function teVeel(): bool
     return $vol;
 }
 
-function antwoord(int $code, bool $ok, string $bericht): never
+function antwoord(int $code, bool $ok, string $bericht): void
 {
     http_response_code($code);
-    if (str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')) {
+    if (strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false) {
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(['ok' => $ok, 'bericht' => $bericht], JSON_UNESCAPED_UNICODE);
     } else {

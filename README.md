@@ -23,10 +23,14 @@ Lokaal bekijken: `php -S localhost:8000` en open http://localhost:8000.
 
 ## Online zetten bij Antagonist
 
-1. Maak eerst een back-up van de WordPress-site (bestanden en databank).
-2. Zet de inhoud van deze map in `public_html`, zonder `bron/`, `.git/`, `.nojekyll` en `README.md`. Vergeet het verborgen bestand `.htaccess` niet, en laat het oude van WordPress niet staan.
-3. Het formulier verstuurt vanaf `wordpress@gitaarlessenkortrijk.be`, net zoals de vorige site. Daar hoef je normaal niets voor aan te maken.
-4. Stuur een testbericht via het formulier en kijk ook in de map met spam. Komt er niets aan, maak dat adres dan alsnog aan bij Antagonist (mailbox of forwarder) en test opnieuw.
+1. Maak in DirectAdmin een back-up van de WordPress-site (bestanden en databank) via Geavanceerde functies, Backups exporteren.
+2. Zet de nieuwe site in een eigen map `nieuwe_site` naast `public_html`, dus in `domains/gitaarlessenkortrijk.be/`. Laat `bron/`, `.git/`, `.nojekyll` en `README.md` weg en vergeet het verborgen bestand `.htaccess` niet.
+3. Schakel om: hernoem `public_html` naar `wordpress_bewaard` en daarna `nieuwe_site` naar `public_html`. Verwijder de WordPress-databank niet.
+4. Stuur een testbericht via het formulier (afzender `wordpress@gitaarlessenkortrijk.be`) en kijk ook in de map met spam. Komt er niets aan, maak dat adres dan aan bij Antagonist en test opnieuw.
+
+Terug naar WordPress: hernoem `public_html` naar `nieuwe_site` en `wordpress_bewaard` naar `public_html`.
+
+Blijft de nieuwe site definitief staan, zet de doorverwijzingen in `.htaccess` dan van 302 op 301.
 
 `.htaccess` stuurt de oude WordPress-adressen (zoals `/home/info/`) door naar de nieuwe pagina's.
 
