@@ -10,15 +10,20 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^(www\.)?gitaarlessenkortrijk\.be$ [NC]
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} !^www\. [NC]
+# Geen eindeloze lus als de host https afhandelt vóór de webserver
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https [OR]
+RewriteCond %{HTTP_HOST} !^www\. [NC]
 RewriteRule ^ https://www.gitaarlessenkortrijk.be%{REQUEST_URI} [R=301,L]
 
-# Oude WordPress-adressen doorsturen, zodat links en Google blijven werken
-RewriteRule ^home/wie(-is-serge)?/?$ /wie-is-serge/ [R=301,L]
-RewriteRule ^home/info/?$ /lessen/ [R=301,L]
-RewriteRule ^home/getuigenissen/?$ /getuigenissen/ [R=301,L]
-RewriteRule ^home/contact/?$ /contact/ [R=301,L]
-RewriteRule ^home/?$ / [R=301,L]
-RewriteRule ^(sitemap_index|page-sitemap|wp-sitemap)\.xml$ /sitemap.xml [R=301,L]
+# Oude WordPress-adressen doorsturen, zodat links en Google blijven werken.
+# Voorlopig 302 (tijdelijk): browsers onthouden een 301, en dan werkt terugschakelen naar WordPress niet goed.
+# Blijft de nieuwe site definitief staan, maak er dan overal 301 van.
+RewriteRule ^home/wie(-is-serge)?/?$ /wie-is-serge/ [R=302,L]
+RewriteRule ^home/info/?$ /lessen/ [R=302,L]
+RewriteRule ^home/getuigenissen/?$ /getuigenissen/ [R=302,L]
+RewriteRule ^home/contact/?$ /contact/ [R=302,L]
+RewriteRule ^home/?$ / [R=302,L]
+RewriteRule ^(sitemap_index|page-sitemap|wp-sitemap)\.xml$ /sitemap.xml [R=302,L]
 
 # Bronbestanden horen niet online te staan
 RewriteRule ^(bron|\.git)(/|$) - [R=404,L]
