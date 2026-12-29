@@ -25,8 +25,8 @@ Lokaal bekijken: `php -S localhost:8000` en open http://localhost:8000.
 
 1. Maak eerst een back-up van de WordPress-site (bestanden en databank).
 2. Zet de inhoud van deze map in `public_html`, zonder `bron/`, `.git/`, `.nojekyll` en `README.md`. Vergeet het verborgen bestand `.htaccess` niet, en laat het oude van WordPress niet staan.
-3. Maak het adres `website@gitaarlessenkortrijk.be` aan (mailbox of forwarder). Het formulier verstuurt vanaf dat adres.
-4. Stuur een testbericht via het formulier en kijk ook in de map met spam.
+3. Het formulier verstuurt vanaf `wordpress@gitaarlessenkortrijk.be`, net zoals de vorige site. Daar hoef je normaal niets voor aan te maken.
+4. Stuur een testbericht via het formulier en kijk ook in de map met spam. Komt er niets aan, maak dat adres dan alsnog aan bij Antagonist (mailbox of forwarder) en test opnieuw.
 
 `.htaccess` stuurt de oude WordPress-adressen (zoals `/home/info/`) door naar de nieuwe pagina's.
 
