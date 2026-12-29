@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 const NAAR = 'deldycke.serge@gmail.com';
-// Moet een adres op het eigen domein zijn, anders belandt de mail in de spam.
-const VAN = 'website@gitaarlessenkortrijk.be';
+// Zelfde afzender als op de vorige site. Moet op het eigen domein zijn, anders belandt de mail in de spam.
+const VAN = 'wordpress@gitaarlessenkortrijk.be';
 
 // Rem op spam: zoveel berichten per uur, per bezoeker en in totaal.
 const MAX_PER_BEZOEKER = 5;
